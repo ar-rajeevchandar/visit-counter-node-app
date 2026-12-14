@@ -1,0 +1,28 @@
+services:
+  web:
+    image: ${APP_IMAGE:?Set APP_IMAGE in .env}
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      MONGO_URL: mongodb://db:27017/demo
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [appnet]
+  db:
+    image: mongo:8.0
+    volumes:
+      - mongo-data:/data/db
+    networks: [appnet]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping: 1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+networks:
+  appnet:
+    driver: bridge
+
+volumes:
+  mongo-data:

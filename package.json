@@ -1,0 +1,12 @@
+{
+  "name": "visit-counter-node-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.21.0"
+  }
+}
