@@ -2,7 +2,7 @@ const http = require('node:http');
 const { MongoClient } = require('mongodb');
 
 const client = new MongoClient(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017');
-const title = 'Visit Counter Node App';
+const title = 'Visit Counter Node App | MongoDB Visits';
 const counters = client.db('demo').collection('counters');
 
 http.createServer(async (request, response) => {
@@ -25,3 +25,4 @@ http.createServer(async (request, response) => {
     response.writeHead(503).end('Database unavailable');
   }
 }).listen(3000, '0.0.0.0');
+
